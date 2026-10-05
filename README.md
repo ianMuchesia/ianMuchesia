@@ -16,7 +16,3 @@ maker–checker approval, transaction limits and audit trails.
 `C# / .NET` · `PostgreSQL` · `Python` · `TypeScript` · `Docker` · `Azure`
 
 [Writing](https://msodoki.hashnode.dev) · [LinkedIn](https://linkedin.com/in/ian-Muchesia) · [X](https://x.com/ianMuchesia)
-
-<br>
-
-<sub>© Ian Muchesia · Msodoki. The Msodoki name and mark are not licensed for reuse.</sub>
