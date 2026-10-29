@@ -1,18 +1,16 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="msodoki-banner-dark.png">
-    <img src="msodoki-banner-light.png" alt="Msodoki — Ian Muchesia, backend developer, Nairobi" width="100%">
+    <img src="msodoki-banner-light.png" alt="Msodoki — Ian Muchesia, software engineer, Nairobi" width="100%">
   </picture>
 </div>
 
 <br>
 
-**Backend developer in Nairobi.** I build the backend behind the screen: the APIs, data,
-permissions and approvals that have to be right before anyone sees a number.
+**Software engineer in Nairobi, Kenya.** I build systems behind the scenes: the logic, data and infrastructure that make software work reliably.
 
-For three years I have built the backend of an internet banking portal: entitlements,
-maker–checker approval, transaction limits and audit trails.
+My interests span backend engineering, distributed systems, data and machine learning. I work on practical projects, explore the fundamentals behind the tools I use, and care about understanding how systems behave beyond the happy path.
 
-`C# / .NET` · `PostgreSQL` · `Python` · `TypeScript` · `Docker` · `Azure`
+`Python` · `FastAPI` · `TypeScript` · `C# / .NET` · `SQL` · `Docker` · `Azure`
 
 [Writing](https://msodoki.hashnode.dev) · [LinkedIn](https://linkedin.com/in/ian-Muchesia) · [X](https://x.com/ianMuchesia)
