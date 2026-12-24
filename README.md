@@ -7,27 +7,28 @@
 
 <br>
 
-**Software engineer in Nairobi, Kenya. I build AI systems that are safe to act and fast enough to run inline:** guardrails, evaluation and small models, for English, Kiswahili and Sheng.
+**Software engineer in Nairobi, Kenya. I build self-hosted AI infrastructure, LLM serving internals, and durable backend systems.**
 
-The model suggests; code decides. I write the test set before the code, and I report the numbers that went wrong too.
+The model suggests; code decides. I write the test set before the code, measure everything on real hardware, and report what failed too. Full write-ups at **[ianmuchesia.me](https://ianmuchesia.me)**.
 
 ### Now working on
 
-- **Nia v2:** getting my banking intent router under a 20 ms budget on a laptop CPU. The baseline is 135 ms at p99, almost all of it in the encoder. A first LoRA fine-tune didn't beat the baseline at zero critical errors, so INT8 quantisation and distillation are next.
-- **Kenya tax assistant:** cited answers and honest refusals, on top of retrieval that now finds the right section 88% of the time.
-- **A tool-call guardrail:** allow, confirm or block for every tool an AI agent calls, with a red-team set that includes Kiswahili and Sheng attacks.
+- **LocalMind:** self-hosted AI platform with no cloud model APIs. GPU serving (vLLM/llama.cpp), hybrid RAG, a Postgres-backed state-machine agent, and SearXNG web search with SSRF checks are built and measured; LiteLLM gateway is up locally, with FastAPI streaming and LibreChat UI next.
+- **LLM serving internals:** running vLLM benchmarks on GPU and plugging my paged KV cache into the live generator.
+- **Nia v2:** pushing my local banking intent router under a 20 ms p99 budget on a laptop CPU (ONNX + INT8 took p99 from 132 ms to 60 ms at 0 critical errors; distillation and calibration next).
 
 ### Selected work
 
 | Project | What it shows | Result |
 |---|---|---|
-| [**Nia**](https://github.com/ianMuchesia/multilingual-ai-banking-assistant) | Banking intent router for English, Kiswahili and Sheng. Local EmbeddingGemma + classifier + rules; money always needs confirmation; every decision explained and logged | **86.6%** right on 298 unseen messages, **0** critical errors on money or fraud |
-| [**M-Pesa refund agent**](https://github.com/ianMuchesia/mpesa-refund-agent) | An agent that can't pay twice. The model never sees real phone numbers, never approves money, and can't be talked into a refund | **12/12** failure tests pass, including a crash in the middle of a refund |
-| [**Kenya tax assistant**](https://github.com/ianMuchesia/kenya-tax-assistant) | Answers Kenyan tax questions from real KRA documents, with a citation for every answer. Questions written first, in English, Kiswahili and Sheng | Right section in the top 5: **65% → 88%** (keyword → hybrid search → section lookup + reranker) |
-| [**Qwen agent playground**](https://github.com/ianMuchesia/qwen-agent-playground) | Five agents on one local 3B model. Schema-checked output, tool-argument validation, human approval for sensitive tools | Golden-set evals that fail the build |
-| [**EmbeddingGemma 2 vs Typesense**](https://github.com/ianMuchesia/EmbeddingGemma2_Evaluation) | Product search benchmark in English, Kiswahili and Sheng: 11 setups, 71 questions | **59% → 92%** right first; a tiny model got 90% at about 25× the speed |
-| [**LoRA from the paper**](https://github.com/ianMuchesia/lora-from-paper) | LoRA implemented from scratch and injected into GPT-2 | **48×** fewer trainable parameters at rank 8; accuracy saturates by rank 4 |
+| [**LocalMind**](https://github.com/ianMuchesia/localmind) | Self-hosted AI platform on open models (no cloud APIs): GPU serving, hybrid RAG, durable Postgres state-machine agent, SearXNG web search with SSRF checks | **36/38** RAG citations (**12/12** refusals); **44/60** fresh agent exam (LangGraph 45/60, Hermes 15/60); **8/11** web grey-zone routing |
+| [**LLM serving internals**](https://github.com/ianMuchesia/llm-serving-internals) | Core vLLM ideas rebuilt on my own GPT-style model: KV cache, MHA/GQA/MQA, and paged KV block tables | **11×** faster at 600 tokens; **8×** smaller cache; **84% → 2%** cache waste (simulation) |
+| [**M-Pesa refund agent**](https://github.com/ianMuchesia/mpesa-refund-agent) | Durable workflow that can't pay twice. Phone numbers hidden from the model, code checks records, staff approve | **12/12** failure tests pass, including a real mid-refund crash; **0** double payouts |
+| [**GroundTruth-KE**](https://github.com/ianMuchesia/groundtruth-ke) | Zindi GenAI for Good post-mortem: 600 municipal questions on one 2B open model, comparing small classifiers against the LLM | SetFit picked the right calculation **93/112** vs **79/112** for the LLM; honest breakdown of a **0.1223** score |
+| [**Kenya tax assistant**](https://github.com/ianMuchesia/kenya-tax-assistant) | Hybrid search (BM25 + pgvector + section lookup) over KRA guides and Kenyan tax Acts, with citations and refusals | **70% → 88%** top-5 recall in search (**82%** shipped, reranker off); **0** made-up citations in 50 answers |
+| [**Nia**](https://github.com/ianMuchesia/multilingual-ai-banking-assistant) | Multilingual intent router (English, Kiswahili, Sheng): local EmbeddingGemma + classifier + rules; every decision logged | **86.6%** right on 298 unseen messages, **0** critical errors; ONNX/INT8 p50 **106 → 29 ms** |
+| [**EmbeddingGemma 2 vs Typesense**](https://github.com/ianMuchesia/EmbeddingGemma2_Evaluation) | Product search benchmark in English, Kiswahili and Sheng: 11 setups, 71 questions | **59% → 92%** right first; MiniLM got **90%** at **25×** the speed |
 
-`Python` · `PyTorch` · `sentence-transformers` · `FastAPI` · `PostgreSQL` · `Docker` · `TypeScript` · `C# / .NET` · `Azure`
+`Python` · `PyTorch` · `vLLM` · `Ollama` · `pgvector` · `FastAPI` · `PostgreSQL` · `SearXNG` · `LiteLLM` · `Docker` · `TypeScript` · `C# / .NET` · `Azure`
 
-[Writing](https://msodoki.hashnode.dev) · [LinkedIn](https://linkedin.com/in/ian-Muchesia) · [X](https://x.com/ianMuchesia)
+[Portfolio](https://ianmuchesia.me) · [Writing](https://msodoki.hashnode.dev) · [LinkedIn](https://linkedin.com/in/ian-Muchesia) · [X](https://x.com/ianMuchesia)
